@@ -1,6 +1,10 @@
-The aim of this project was to develop a carpet-based localisation system for an office robot. Specifically, the localisation system tracks position over time by comparing the color of the carpet beneath the robot to a map of the global color pattern. In this way the robot can keep track of where it is at all times, which is essential to successful navigation around the office.
+This project relates to the development of a carpet-based localisation system for an office robot.
 
-Note the carpet-based approach is expected to be of extremely limited use to anyone else, but the carpet in my office is so well suited to localisation, I had to give it a shot!
+Specifically, development of a system which tracks position over time by comparing the color of the carpet beneath the robot to a map of the global color pattern. In this way the robot can keep track of where it is at all times, which is essential to successful navigation around the office.
+
+Note this project is not expected to be of any use to anyone else, as the approach is quite particular to our specific carpet. It just happened that our carpet was so well suited to localisation, I had to give it a shot!
+
+I'm sharing mostly in the hope there is some interest in the problems and/or approaches taken, or if anyone finds some humor in the allocation of a decent amount of engineering time to a fairly insignificant and uncommon problem (localisation on our specific carpet).
 
 This page gives an overview of how the problem was tackled, and what the final implementation looks like. See the 'links' section at the bottom for references to all source code.
 
@@ -16,6 +20,7 @@ Some characteristics of the carpet observable from this image:
 * The carpet consists of a grid of 0.5m x 0.5m colored tiles
 * There are four colors (dark blue, light blue, black and beige)
 * The colors are distributed pseudo-randomly throughout the office 
+* The color pattern is not likely subject to change over time (avoids issues related to map dynamics which may be encountered, for instance, in lidar localisation)
 
 Overall the carpet reminds me of a giant multi-color QR code, which is what led me to believe this could be a basis for reliable location tracking.
 
@@ -117,7 +122,9 @@ Here's a .gif showing the RViz visualisation of the live system:
 
 As can be seen, the raw images are being classified into the four carpet colors, which are then used to update the particle filter. The particles can be observed moving and dying off in response to various inputs from the camera. All working as expected!
 
-Observed performance is good, although there have been one or two occasions of the particle filter diverging and requiring re-seeding. I feel that with enough work this system could be made pretty bullet proof, and also be made self-seeding by matching local patches of carpet pattern to the global map. However I've about reached the end of my attention span for this project, so I think I'll leave it here! On to other things!
+Observed performance is good/reliable, although with an occasional divergence requiring re-seeding.
+
+I feel that with enough work this system could be made quite bullet proof, and also be made self-seeding by matching local patches of carpet pattern to the global map. However I've about reached the end of my attention span for this project, so I think I'll leave it there! On to other things!
 
 ## Links
 
