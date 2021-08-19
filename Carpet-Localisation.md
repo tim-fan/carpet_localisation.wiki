@@ -53,7 +53,7 @@ The following shows the four clusters associated with the four carpet colors in 
 
 ![hsv clusters](https://raw.githubusercontent.com/tim-fan/carpet_color_classification/main/notebooks/images/hsv_clusters.png)
 
-The following shows the results of applying this model to determine carpet color over the training set images:
+The following shows the results of applying the fitted model to determine carpet color over the training set images:
 
 ![classified images](https://raw.githubusercontent.com/tim-fan/carpet_color_classification/main/notebooks/images/classified_images.png)
 
@@ -100,6 +100,8 @@ With the system up and running in the target environment, I took some time to tu
 
 In practice the key parameters for tuning were the particle filter noise parameters (odometry noise and color measurement weighting), and the number of particles to use. Tuning to good performance on this 5-loop gave me some confidence that the system would run well in the longer term in real-world use.
 
+The full notebook used for tuning is available [here](https://nbviewer.jupyter.org/github/tim-fan/carpet_localisation/blob/master/notebooks/PF%20Parameter%20Optimisation%20-%205%20Office%20Loops.ipynb).
+
 To give some idea of the importance of parameter tuning, here's an illustration of the particle filter output when well tuned (note an error in the legend - the particle filter output is shown in **green**):
 
 ![good parameters](https://raw.githubusercontent.com/tim-fan/carpet_color_classification/main/notebooks/images/particle_filter_good_parameters.png)
@@ -120,7 +122,7 @@ Here's a .gif showing the RViz visualisation of the live system:
 
 ![office drive](https://github.com/tim-fan/carpet_localisation/raw/master/docs/source/_static/office_drive.gif)
 
-As can be seen, the raw images are being classified into the four carpet colors, which are then used to update the particle filter. The particles can be observed moving and dying off in response to various inputs from the camera. All working as expected!
+As can be seen, the raw images are being classified into the four carpet colors, which are then used to update the particle filter. The particles can be observed moving and dying off in response to various inputs from the camera, which results in the particle cloud following the robot's ground truth pose reliably. All working as expected!
 
 Observed performance is good/reliable, although with an occasional divergence requiring re-seeding.
 
