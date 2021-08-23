@@ -75,6 +75,8 @@ The particle filter takes odometry and carpet color as inputs. Odometry updates 
 
 **Figure:** particle filter running on simulated input data (see [simulator.py](https://github.com/tim-fan/carpet_localisation/blob/master/cbl_particle_filter/simulator.py)), driving in a loop on a small map. The particles (red) generally track the true position (green) fairly well.
 
+TODO: add link to Sebastian Thrun particle filter tutorials.
+
 ## ROS: Bringing it together
 
 At this point I had
