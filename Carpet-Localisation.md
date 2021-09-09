@@ -130,6 +130,11 @@ Observed performance is good/reliable, although with an occasional divergence re
 
 I feel that with enough work this system could be made quite bullet proof, and also be made self-seeding by matching local patches of carpet pattern to the global map. However I've about reached the end of my attention span for this project, so I think I'll leave it there! On to other things!
 
+## Comments/Questions
+
+Thanks for reading. If you have any thoughts or questions about the project, I'd love to hear from you. Feel free to use the discussion tab:
+https://github.com/tim-fan/carpet_localisation/discussions/1#discussion-3562911
+
 ## Links
 
 My code:
